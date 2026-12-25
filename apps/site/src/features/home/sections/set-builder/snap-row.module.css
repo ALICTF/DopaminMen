@@ -1,0 +1,30 @@
+.row {
+  position: relative;
+  display: flex;
+  padding-inline: calc(50% - var(--slide) / 2);
+  overflow: auto hidden;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.row[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.slide {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: flex-start;
+  width: var(--slide);
+  opacity: 0.16;
+  scroll-snap-align: center;
+  transition: opacity 0.25s ease-out;
+}
+
+.active {
+  opacity: 1;
+}

@@ -1,0 +1,15 @@
+.ghost {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  /* گیره‌ی میله؛ لباس در راه از همین نقطه تاب می‌خورد */
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* سایه‌ی محو در هر فریم دوباره کشیده می‌شود؛ در پرواز لازم نیست */
+.ghost img {
+  filter: none;
+}

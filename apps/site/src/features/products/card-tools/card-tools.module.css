@@ -1,0 +1,115 @@
+/* روی قاب عکس کارت می‌نشیند؛ جای خودش را کارت تعیین می‌کند */
+.tools {
+  position: absolute;
+  inset: var(--tools-top, 0) 0 0;
+}
+
+.photo {
+  border-radius: var(--radius-photo);
+  background: var(--color-wall);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+
+.shown[data-ready] {
+  opacity: 1;
+}
+
+.tool {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  pointer-events: auto;
+  box-shadow: 0 0 0 1px rgb(21 32 46 / 0.1);
+  transition:
+    transform 0.14s ease-out,
+    opacity 0.18s ease-out;
+}
+
+.tool:active {
+  transform: scale(0.94);
+}
+
+.tool svg {
+  width: 22px;
+  height: 22px;
+}
+
+.like {
+  top: 8px;
+  inset-inline-end: 8px;
+}
+
+.like svg {
+  fill: none;
+}
+
+.like[aria-pressed='true'] {
+  color: var(--color-blue);
+}
+
+.like[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+.swap {
+  bottom: 8px;
+  inset-inline-end: 8px;
+}
+
+.swap[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.quick {
+  bottom: 8px;
+  inset-inline-start: 8px;
+}
+
+.quick span {
+  display: none;
+}
+
+/* با ماوس: عکس دوم خودش می‌آید و نمای سریع با رسیدن به کارت پیدا می‌شود */
+@media (hover: hover) and (pointer: fine) {
+  .swap {
+    display: none;
+  }
+
+  .quick {
+    bottom: 14px;
+    inset-inline: 0;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    margin-inline: auto;
+    padding-inline: 18px;
+    border-radius: var(--radius-control);
+    font-size: 15px;
+    font-weight: 700;
+    opacity: 0;
+  }
+
+  .quick span {
+    display: inline;
+  }
+
+  li:hover .quick,
+  .quick:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}

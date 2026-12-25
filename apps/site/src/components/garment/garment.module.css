@@ -1,0 +1,31 @@
+.garment {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* فاصله‌ی منفی یا مثبت بالای لباس نباید از این عنصر بیرون بزند */
+.garment::before {
+  display: table;
+  content: '';
+}
+
+.body {
+  position: relative;
+  display: block;
+}
+
+.cloth {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(var(--garment-shadow, 0 14px 9px rgb(20 30 40 / 0.26)));
+}
+
+.hanger {
+  position: absolute;
+  height: auto;
+}
+
+.clip {
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+}

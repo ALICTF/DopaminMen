@@ -1,0 +1,1 @@
+export { toPersianDigits } from './digits';

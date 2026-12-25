@@ -1,0 +1,17 @@
+.section {
+  min-height: 40svh;
+  padding: 28px var(--page-gutter) var(--section-space);
+  overflow-x: clip;
+}
+
+.empty {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+@media (max-width: 820px) {
+  .empty {
+    justify-items: center;
+  }
+}

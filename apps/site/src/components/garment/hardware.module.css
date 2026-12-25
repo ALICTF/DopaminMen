@@ -1,0 +1,42 @@
+.rail {
+  position: absolute;
+  inset-inline: 0;
+  height: 9px;
+  background: var(--rail-steel);
+  box-shadow: var(--rail-shadow);
+}
+
+.onBlue {
+  height: 12px;
+  background: var(--rail-on-blue);
+  box-shadow: none;
+}
+
+.peg {
+  position: absolute;
+  left: 50%;
+  width: 8%;
+  aspect-ratio: 1;
+  /* تزئینی و پرتکرار است؛ در CSS، صفحه سبک‌تر از ده‌ها <img> می‌شود */
+  background: url('../../../public/images/hardware/rail-peg-96.webp') center / contain no-repeat;
+  transform: translate(-50%, -50%);
+}
+
+.empty {
+  position: relative;
+  /* حاشیه‌ی منفی چوب، گیره را از میله بالا نکشد */
+  display: flow-root;
+}
+
+.emptyPeg {
+  top: 0;
+  width: 15%;
+}
+
+.wood {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-top: -5.94%;
+  filter: drop-shadow(0 12px 8px rgb(0 20 50 / 0.35));
+}

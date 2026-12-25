@@ -1,0 +1,47 @@
+@import '@dopamine/ui/styles/tokens.css';
+@import '@dopamine/ui/styles/base.css';
+
+:root {
+  --header-height: 100px;
+  /* قد رگال پایین صفحه، همراه فاصله‌اش از لبه */
+  --my-rail-height: 142px;
+  --my-rail-gap: 14px;
+  /* رگال خالی این‌قدر کوتاه‌تر است */
+  --my-rail-tuck: 58px;
+}
+
+/* هیچ کنترلی با فوکوس صفحه‌کلید پشت رگال من نماند */
+html {
+  scroll-padding-bottom: calc(var(--my-rail-height) + 14px);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --text-section: clamp(34px, 6.4vw, 52px);
+    --header-height: 78px;
+    --my-rail-height: 120px;
+    --my-rail-gap: 10px;
+    --my-rail-tuck: 42px;
+  }
+}
+
+@media (max-height: 500px) {
+  :root {
+    --header-height: 68px;
+    --my-rail-height: 74px;
+    --my-rail-gap: 8px;
+    --my-rail-tuck: 10px;
+  }
+}
+
+/* در گوشی همه‌ی متن‌ها وسط‌چین‌اند */
+@media (max-width: 820px) {
+  main,
+  footer {
+    text-align: center;
+  }
+
+  :where(main, footer) :where(h1, h2, h3, p) {
+    margin-inline: auto;
+  }
+}

@@ -1,0 +1,68 @@
+.tools {
+  display: flex;
+}
+
+.tools > button,
+.tools > a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  color: var(--color-on-ink-muted);
+  transition: color 0.2s ease-out;
+}
+
+.tools svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.count {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  animation: pop 0.24s var(--ease-out);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.7);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tools > button:hover,
+  .tools > a:hover {
+    color: var(--color-paper);
+  }
+}
+
+/* در گوشی، علاقه‌مندی‌ها در منوست */
+@media (max-width: 820px) {
+  .liked {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count {
+    animation: none;
+  }
+}

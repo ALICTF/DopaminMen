@@ -1,0 +1,85 @@
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  height: clamp(400px, calc(100svh - var(--header-height) - var(--my-rail-height) - 152px), 860px);
+  padding-top: 20px;
+  isolation: isolate;
+}
+
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 60px 0 0;
+  border-radius: var(--radius-photo);
+  background: radial-gradient(circle at 50% 35%, #fff, #f3f0ea 45%, #ddd7cc);
+  content: '';
+}
+
+/* میله از لبه‌ی صفحه شروع می‌شود و تا پایان قاب می‌رسد */
+.bar {
+  top: 15px;
+  inset-inline: -100vw 0;
+}
+
+/* پهنا از قد صحنه می‌آید تا پایین لباس بریده نشود */
+.hung {
+  --tall: clamp(400px, calc(100svh - var(--header-height) - var(--my-rail-height) - 152px), 860px);
+  position: relative;
+  width: min(88%, calc((var(--tall) - 72px) / var(--hang)));
+}
+
+.stage[data-trouser] .hung {
+  width: min(56%, calc((var(--tall) - 72px) / var(--hang)));
+}
+
+.peg {
+  top: 0;
+}
+
+.stage[data-trouser] .peg {
+  width: 14%;
+}
+
+.garment {
+  animation: appear 0.36s ease-out;
+}
+
+.all {
+  margin-top: 28px;
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 820px) {
+  .stage {
+    height: auto;
+    padding-bottom: 22px;
+  }
+
+  .bar {
+    inset-inline: -100vw;
+  }
+
+  .hung {
+    --tall: 58svh;
+    width: min(82%, calc(var(--tall) / var(--hang)));
+  }
+
+  .stage[data-trouser] .hung {
+    width: min(50%, calc(var(--tall) / var(--hang)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garment {
+    animation: none;
+  }
+}

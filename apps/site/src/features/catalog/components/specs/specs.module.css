@@ -1,0 +1,20 @@
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 36px;
+}
+
+.specs dt {
+  color: var(--specs-label, var(--color-muted));
+  font-size: var(--text-label);
+}
+
+.specs dd {
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .specs {
+    gap: 4px 24px;
+  }
+}

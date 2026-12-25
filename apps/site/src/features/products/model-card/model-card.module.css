@@ -1,0 +1,160 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* میله از کارتی به کارت بعد می‌رسد تا هر ردیف یک رگال باشد */
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  aspect-ratio: 3 / 4;
+  --tools-top: 46px;
+  padding-top: 16px;
+  /* بالاتر از پیوند سراسری کارت، ولی فقط دکمه‌هایش کلیک می‌گیرند */
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 46px 0 0;
+  border-radius: var(--radius-photo);
+  background: var(--backdrop);
+  content: '';
+}
+
+.bar {
+  top: 11px;
+  inset-inline: calc(var(--gap, 0px) / -2);
+}
+
+/* ردیف نیمه‌پر هم یک میله‌ی کامل دارد */
+.card:last-child .bar {
+  inset-inline-end: -100vw;
+}
+
+.hung {
+  position: relative;
+  /* لباس بلند باریک‌تر می‌شود تا از قاب بیرون نزند؛ --room قد قاب نسبت به پهناست */
+  width: min(88%, calc((var(--room, 133%) - 40px) / var(--hang)));
+  transform-origin: 50% 0;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.garment {
+  animation: appear 0.32s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.25;
+  }
+}
+
+.peg {
+  top: 0;
+}
+
+.stage[data-trouser] .peg {
+  width: 15%;
+}
+
+.name {
+  margin-top: 16px;
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.6;
+}
+
+/* همه‌ی کارت به صفحه‌ی لباس می‌رود؛ دکمه‌ها روی آن می‌مانند */
+.name a {
+  text-decoration: none;
+}
+
+.name a::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+}
+
+.detail {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.code {
+  display: inline-block;
+  margin-inline-start: 10px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid #c4beb2;
+}
+
+.price {
+  margin-block: 2px 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card .colors,
+.add {
+  position: relative;
+  z-index: 2;
+}
+
+.card .colors {
+  margin-block: 2px 12px;
+}
+
+/* با ماوس، هشت رنگ در یک ردیف جا می‌شوند */
+@media (min-width: 1101px) {
+  .card .colors {
+    --hit: 40px;
+  }
+}
+
+.card .add {
+  margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .hung {
+    transform: rotate(-1.6deg);
+  }
+
+  .name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+@media (max-width: 699px) {
+  .code {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .card .colors {
+    margin-inline: -4px;
+  }
+
+  .card .add {
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hung {
+    transition: none;
+  }
+
+  .garment {
+    animation: none;
+  }
+}

@@ -1,0 +1,85 @@
+.loader {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(223 228 232 / 0.6);
+  opacity: 0;
+  visibility: hidden;
+  /* فقط نشان می‌دهد؛ جلوی اسکرول و لمس را نمی‌گیرد */
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease-out,
+    visibility 0s 0.16s;
+}
+
+/* صفحه‌ای که زودتر از این برسد، اصلاً نشانگر نمی‌خواهد */
+:global([data-loading]) .loader {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.2s ease-out 0.18s,
+    visibility 0s 0.18s;
+}
+
+.loader svg {
+  width: 112px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  box-shadow: 0 20px 40px -14px rgb(20 30 40 / 0.45);
+}
+
+.track,
+.arc {
+  stroke: var(--color-wall);
+  stroke-width: 5;
+}
+
+.arc {
+  stroke: var(--color-blue);
+  stroke-dasharray: 26 74;
+  transform-origin: 50% 50%;
+}
+
+.hanger {
+  stroke: var(--color-ink);
+  stroke-width: 5;
+  /* از نوک قلاب تاب می‌خورد */
+  transform-origin: 60px 33px;
+}
+
+/* تا وقتی پنهان است، هیچ حرکتی اجرا نمی‌شود */
+:global([data-loading]) .arc {
+  animation: spin 0.9s linear infinite;
+}
+
+:global([data-loading]) .hanger {
+  animation: sway 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-11deg);
+  }
+
+  to {
+    transform: rotate(11deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-loading]) .hanger {
+    animation: none;
+  }
+
+  :global([data-loading]) .arc {
+    animation-duration: 2.4s;
+  }
+}

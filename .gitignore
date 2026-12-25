@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+test-results/
+playwright-report/
+__pycache__/
+.DS_Store
+
+# فقط روی کامپیوتر خودمان: سندهای داخلی و آرشیو خام عکس‌ها. مخزن عمومی است
+/README.md
+/docs/
+/brand-assets/
+/design-samples/
+/.claude/

@@ -1,0 +1,133 @@
+.quick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
+}
+
+.stage,
+.photo {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  isolation: isolate;
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding-top: 16px;
+}
+
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 46px 0 0;
+  border-radius: var(--radius-photo);
+  background: var(--backdrop);
+  content: '';
+}
+
+.bar {
+  top: 11px;
+  border-radius: 6px;
+}
+
+.hung {
+  position: relative;
+  width: min(86%, calc((120% - 40px) / var(--hang)));
+}
+
+.peg {
+  top: 0;
+}
+
+.photo {
+  border-radius: var(--radius-photo);
+  overflow: clip;
+  background: var(--color-wall);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* جای عکس‌های کوچک از اول باز است تا با رسیدنشان چیزی نپرد */
+.gallery > ul {
+  min-height: 88px;
+}
+
+.info {
+  display: grid;
+  gap: 8px;
+}
+
+.info h2 {
+  padding-inline-end: 40px;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.5;
+}
+
+.info .specs {
+  gap: 10px 28px;
+  margin-top: 8px;
+  padding-block: 14px;
+  border-block: 1px solid #c4beb2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.actions a:last-child {
+  padding-block: 8px;
+  font-weight: 700;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 699px) {
+  .quick {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px 16px 24px;
+  }
+
+  .gallery {
+    width: min(100%, 44svh);
+    margin-inline: auto;
+  }
+
+  .info {
+    justify-items: center;
+  }
+
+  .info h2 {
+    padding: 0;
+  }
+
+  .info .specs {
+    justify-content: center;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}
+
+/* در گوشی، دکمه‌ی اصلی همیشه زیر انگشت است */
+@media (max-width: 699px) {
+  .actions {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    margin-bottom: -24px;
+    padding-block: 10px 14px;
+    background: var(--color-page);
+  }
+}

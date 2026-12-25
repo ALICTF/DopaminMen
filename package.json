@@ -1,0 +1,35 @@
+{
+  "name": "dopamine",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @dopamine/site",
+    "build": "npm run build -w @dopamine/site",
+    "start": "npm run start -w @dopamine/site",
+    "images": "npm run images -w @dopamine/site",
+    "budget": "npm run budget -w @dopamine/site",
+    "test:e2e": "npm run test:e2e -w @dopamine/site",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write \"{apps,packages}/**/*.{ts,tsx,css,mjs,json}\"",
+    "format:check": "prettier --check \"{apps,packages}/**/*.{ts,tsx,css,mjs,json}\"",
+    "check": "npm run typecheck && npm run lint && npm run build && npm run budget"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9"
+  }
+}

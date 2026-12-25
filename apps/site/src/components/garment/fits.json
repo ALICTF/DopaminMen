@@ -1,0 +1,242 @@
+{
+  "polo-ivory": {
+    "width": 680,
+    "height": 682,
+    "hanger": "hanger-in-polo-rugby",
+    "left": 24.66,
+    "top": -7.37,
+    "hangerWidth": 53.33,
+    "drop": 4.22,
+    "shift": -1.32
+  },
+  "polo-charcoal": {
+    "width": 628,
+    "height": 626,
+    "hanger": "hanger-in-polo-contrast",
+    "left": 23.26,
+    "top": -7.6,
+    "hangerWidth": 53.16,
+    "drop": 4.42,
+    "shift": 0.16
+  },
+  "half-zip-burgundy": {
+    "width": 622,
+    "height": 646,
+    "hanger": "hanger-in-half-zip",
+    "left": 23.17,
+    "top": -5.87,
+    "hangerWidth": 53.33,
+    "drop": 2.93,
+    "shift": 0.16
+  },
+  "hoodie-navy": {
+    "width": 630,
+    "height": 610,
+    "hanger": "hanger-in-hoodie",
+    "left": 27.62,
+    "top": -6.1,
+    "hangerWidth": 53.33,
+    "drop": 2.74,
+    "shift": -4.29
+  },
+  "corduroy-navy": {
+    "width": 349,
+    "height": 710,
+    "hanger": "hanger-clip",
+    "left": 4.8,
+    "top": -17.98,
+    "hangerWidth": 86.67,
+    "drop": 30.24,
+    "shift": 1.86
+  },
+  "polo-matcha": {
+    "width": 629,
+    "height": 644,
+    "hanger": "hanger-in-polo-contrast",
+    "left": 23.22,
+    "top": -5.21,
+    "hangerWidth": 53.08,
+    "drop": 2.19,
+    "shift": 0.24
+  },
+  "lamer-jacket-ivory": {
+    "width": 629,
+    "height": 647,
+    "hanger": "hanger-in-jacket",
+    "left": 24.05,
+    "top": -9.13,
+    "hangerWidth": 53.33,
+    "drop": 6.22,
+    "shift": -0.72
+  },
+  "polo-black": {
+    "width": 627,
+    "height": 630,
+    "hanger": "hanger-in-polo-contrast",
+    "left": 22.98,
+    "top": -7.08,
+    "hangerWidth": 53.25,
+    "drop": 3.95,
+    "shift": 0.4
+  },
+  "polo-sky": {
+    "width": 676,
+    "height": 680,
+    "hanger": "hanger-in-polo-rugby",
+    "left": 24.65,
+    "top": -7.39,
+    "hangerWidth": 53.65,
+    "drop": 4.25,
+    "shift": -1.48
+  },
+  "lamer-shirt-brown": {
+    "width": 626,
+    "height": 666,
+    "hanger": "hanger-in-overshirt",
+    "left": 25.73,
+    "top": -6.24,
+    "hangerWidth": 53.33,
+    "drop": 3.48,
+    "shift": -2.4
+  },
+  "corduroy-black": {
+    "width": 391,
+    "height": 728,
+    "hanger": "hanger-clip",
+    "left": -5.99,
+    "top": -19.53,
+    "hangerWidth": 86.67,
+    "drop": 30.03,
+    "shift": 12.66
+  },
+  "hoodie-brown": {
+    "width": 580,
+    "height": 544,
+    "hanger": "hanger-in-hoodie",
+    "left": 27.57,
+    "top": -6.56,
+    "hangerWidth": 52.43,
+    "drop": 3.04,
+    "shift": -3.79
+  },
+  "polo-blue": {
+    "width": 626,
+    "height": 634,
+    "hanger": "hanger-in-polo-contrast",
+    "left": 22.85,
+    "top": -6.87,
+    "hangerWidth": 53.33,
+    "drop": 3.79,
+    "shift": 0.48
+  },
+  "footer-trouser-grey": {
+    "width": 258,
+    "height": 582,
+    "hanger": "hanger-clip",
+    "left": 2.98,
+    "top": -15.46,
+    "hangerWidth": 86.67,
+    "drop": 28.53,
+    "shift": 3.68
+  },
+  "hoodie-ivory": {
+    "width": 577,
+    "height": 545,
+    "hanger": "hanger-in-hoodie",
+    "left": 27.72,
+    "top": -6.18,
+    "hangerWidth": 52.7,
+    "drop": 2.71,
+    "shift": -4.07
+  },
+  "half-zip-black": {
+    "width": 621,
+    "height": 647,
+    "hanger": "hanger-in-half-zip",
+    "left": 23.05,
+    "top": -5.71,
+    "hangerWidth": 53.42,
+    "drop": 2.78,
+    "shift": 0.24
+  },
+  "polo-taupe": {
+    "width": 621,
+    "height": 634,
+    "hanger": "hanger-in-polo-contrast",
+    "left": 22.88,
+    "top": -5.93,
+    "hangerWidth": 53.76,
+    "drop": 2.86,
+    "shift": 0.24
+  },
+  "polo-sage": {
+    "width": 676,
+    "height": 678,
+    "hanger": "hanger-in-polo-rugby",
+    "left": 24.65,
+    "top": -7.56,
+    "hangerWidth": 53.65,
+    "drop": 4.4,
+    "shift": -1.48
+  },
+  "trench-brown": {
+    "width": 837,
+    "height": 1038,
+    "hanger": "hanger-in-trench",
+    "left": 24.83,
+    "top": -3.23,
+    "hangerWidth": 53.33,
+    "drop": 0.83,
+    "shift": -1.49
+  },
+  "hybrid-hoodie-navy": {
+    "width": 887,
+    "height": 931,
+    "hanger": "hanger-in-hybrid",
+    "left": 23.73,
+    "top": -7.68,
+    "hangerWidth": 53.33,
+    "drop": 4.9,
+    "shift": -0.39
+  },
+  "hardware-trouser-charcoal": {
+    "width": 425,
+    "height": 1078,
+    "hanger": "hanger-clip",
+    "left": 6.78,
+    "top": -14.49,
+    "hangerWidth": 86.67,
+    "drop": 30.43,
+    "shift": -0.12
+  },
+  "torino-trouser-cream": {
+    "width": 382,
+    "height": 803,
+    "hanger": "hanger-clip",
+    "left": 7.19,
+    "top": -17.48,
+    "hangerWidth": 86.67,
+    "drop": 30.4,
+    "shift": -0.52
+  },
+  "fit-shirt-white": {
+    "width": 548,
+    "height": 701,
+    "hanger": "hanger-in-fit-white",
+    "left": 24.25,
+    "top": -16.55,
+    "hangerWidth": 53.33,
+    "drop": 18.01,
+    "shift": -0.91
+  },
+  "fit-shirt-black": {
+    "width": 555,
+    "height": 701,
+    "hanger": "hanger-in-fit-black",
+    "left": 25.41,
+    "top": -16.57,
+    "hangerWidth": 53.33,
+    "drop": 17.76,
+    "shift": -2.07
+  }
+}

@@ -1,0 +1,54 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  padding-block: 58px 24px;
+  padding-inline-start: var(--page-gutter);
+}
+
+.list button {
+  width: 100%;
+  min-height: 44px;
+  color: var(--color-muted);
+  font: 500 clamp(17px, 1.35vw, 23px) / 1.7 var(--font-body);
+  text-align: start;
+  white-space: nowrap;
+  transition: color 0.16s ease-out;
+}
+
+.list button[aria-pressed='true'] {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list button:not([aria-pressed='true']):hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (max-width: 820px) {
+  .list {
+    flex-direction: row;
+    gap: clamp(12px, 4.4vw, 32px);
+    /* اگر جا نشود از اول فهرست شروع می‌شود، نه از وسط */
+    justify-content: safe center;
+    padding: 0 var(--page-gutter);
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  .list button {
+    width: auto;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .list {
+    gap: 10px;
+  }
+
+  .list button {
+    font-size: 14.5px;
+  }
+}

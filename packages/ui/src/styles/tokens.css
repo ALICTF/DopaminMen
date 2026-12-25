@@ -1,0 +1,56 @@
+/* تا رسیدن استعداد، Arial هم‌عرض حروف فارسی آن می‌شود تا متن موقع عوض شدن فونت نپرد */
+@font-face {
+  font-family: 'Estedad Fallback';
+  src: local('Arial');
+  size-adjust: 126%;
+  ascent-override: 81.3%;
+  descent-override: 39.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* رنگ */
+  --color-page: #f7f5f1;
+  --color-wall: #eae6de;
+  --color-blue: #255d97;
+  --color-ink: #15202e;
+  /* زمینه‌ی سرمه‌ای قاب‌ها و پایین صفحه */
+  --color-night: #1a2c43;
+  --color-paper: #fff;
+  --color-muted: #565e68;
+  --color-on-ink-muted: #c4cdd8;
+  /* بخش سایه‌دار؛ از دو طرف در زمینه‌ی صفحه محو می‌شود تا بخش‌ها یک‌دفعه جدا نشوند */
+  --band: linear-gradient(
+    transparent,
+    var(--color-wall) clamp(90px, 14vw, 220px) calc(100% - clamp(90px, 14vw, 220px)),
+    transparent
+  );
+  /* پشت لباس‌ها */
+  --backdrop: radial-gradient(circle at 50% 35%, #fff, var(--color-wall) 80%);
+
+  /* فلز میله */
+  --rail-steel: linear-gradient(#8b9298, #fff 28%, #5d646a 62%, #22262a);
+  --rail-on-blue: linear-gradient(#b9c6d6, #fff 28%, #7e92aa 62%, #0c1826);
+  --rail-shadow: 0 10px 14px -4px rgb(0 0 0 / 0.28);
+
+  /* فونت؛ متغیرهای --font-* را هر برنامه با next/font پر می‌کند */
+  --font-head: var(--font-estedad), 'Estedad Fallback', tahoma, sans-serif;
+  --font-body: var(--font-estedad), 'Estedad Fallback', tahoma, sans-serif;
+  --text-section: clamp(34px, 4.3vw, 76px);
+  --text-lead: 19px;
+  --text-label: 14px;
+
+  /* فاصله */
+  --edge: clamp(16px, 4vw, 64px);
+  /* در نمایشگر خیلی پهن، متن‌ها از ۱۶۸۰ پیکسل پهن‌تر نمی‌شوند */
+  --page-gutter: max(var(--edge), calc((100vw - 1680px) / 2));
+  --section-space: clamp(56px, 6.4vw, 108px);
+
+  /* گوشه‌ها */
+  --radius-photo: clamp(22px, 2.4vw, 38px);
+  --radius-card: 18px;
+  --radius-control: 12px;
+
+  /* حرکت */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

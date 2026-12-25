@@ -1,0 +1,351 @@
+.hero {
+  --hold: 7s;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44vw;
+  /* سربرگ و رگال خالی پایین، در نمای اول جا بشوند */
+  min-height: clamp(
+    480px,
+    calc(100svh - var(--header-height) - var(--my-rail-height) + var(--my-rail-tuck)),
+    820px
+  );
+  touch-action: pan-y;
+}
+
+.copy {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px var(--page-gutter) 28px var(--edge);
+}
+
+.stage {
+  position: relative;
+  grid-area: 1 / 2;
+  margin-block: 12px 68px;
+  margin-inline-end: var(--page-gutter);
+  isolation: isolate;
+}
+
+/* صفحه‌ی آبی کج پشت قاب عکس */
+.stage::before {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-photo);
+  background: var(--color-blue);
+  transform: rotate(-3deg);
+  content: '';
+}
+
+/* همه‌ی اسلایدها روی هم‌اند تا بلندترین متن قد را تعیین کند و چیزی نپرد */
+.texts {
+  display: grid;
+}
+
+.text {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--ease-out),
+    visibility 0s 0.5s;
+}
+
+.visual {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-photo);
+  visibility: hidden;
+  overflow: clip;
+  clip-path: inset(0 0 0 100%);
+  /* عکس قبلی تا پایان پرده‌ی عکس تازه، زیر آن می‌ماند. z-index پله‌پله
+     کم می‌شود تا با کلیک پشت‌سرهم، عکس تازه‌تر همیشه روی قدیمی‌تر باشد */
+  transition:
+    clip-path 0s 0.9s,
+    visibility 0s 0.9s,
+    z-index 0.9s steps(9, jump-start);
+}
+
+.visual.on {
+  z-index: 10;
+  clip-path: inset(0);
+  transition:
+    clip-path 0.9s var(--ease-out),
+    visibility 0s;
+}
+
+.visual img {
+  object-fit: cover;
+}
+
+.visual > img {
+  transform: scale(1.08);
+}
+
+/* عکس در زمان نمایش آرام جلو می‌آید */
+.visual.on > img {
+  animation: drift 9s ease-out both;
+}
+
+@keyframes drift {
+  from {
+    transform: none;
+  }
+}
+
+.text > * {
+  transform: translateY(18px);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.on {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s, 0s;
+}
+
+.text.on {
+  transition-delay: 0.15s, 0s;
+}
+
+.text.on > * {
+  transform: none;
+}
+
+.text.on > * {
+  transition-delay: 0.15s;
+}
+
+.text.on > .lead {
+  transition-delay: 0.23s;
+}
+
+.title {
+  color: var(--color-blue);
+  font-size: clamp(38px, 4.7vw, 88px);
+  line-height: 1.4;
+}
+
+.lead {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.tabs {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-top: clamp(28px, 5svh, 60px);
+}
+
+.tab {
+  flex: 1;
+  min-height: 48px;
+  color: var(--color-muted);
+  text-align: start;
+  white-space: nowrap;
+  transition: color 0.16s ease-out;
+}
+
+.tab[aria-pressed='true'] {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.track {
+  display: block;
+  height: 3px;
+  margin-bottom: 10px;
+  overflow: clip;
+  background: rgb(20 30 40 / 0.18);
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  background: var(--color-blue);
+  transform-origin: 100% 50%;
+  animation: fill var(--hold) linear paused both;
+}
+
+.hero[data-playing] .progress {
+  animation-play-state: running;
+}
+
+.hero:not([data-playing]) .progress {
+  animation: none;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.pause {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.pause svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* صحنه‌ی رگال در اسلاید بوتیک */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: radial-gradient(circle at 50% 30%, #4f7fb0, var(--color-blue) 75%);
+  justify-content: center;
+  padding-top: calc(var(--rod) + 6px);
+  --rod: clamp(56px, 13svh, 130px);
+  --garment-shadow: 0 22px 18px rgb(0 20 50 / 0.4);
+}
+
+.sceneBar {
+  top: var(--rod);
+}
+
+.sceneItem {
+  position: relative;
+  flex: none;
+  width: 62%;
+  margin-inline: -13%;
+}
+
+.scenePeg {
+  top: 0;
+  width: 8%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero[data-playing]:hover .progress {
+    animation-play-state: paused;
+  }
+
+  .tab:hover {
+    color: var(--color-ink);
+  }
+}
+
+.hero[data-playing]:focus-within .progress {
+  animation-play-state: paused;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .stage {
+    grid-area: auto;
+    height: clamp(180px, 33svh, 420px);
+    margin: 10px var(--page-gutter) 10px;
+  }
+
+  .stage::before {
+    transform: rotate(-2deg);
+  }
+
+  .scene {
+    --rod: 26px;
+  }
+
+  .visual img {
+    object-position: 50% 22%;
+  }
+
+  .copy {
+    grid-area: auto;
+    padding: 18px var(--page-gutter) 20px;
+  }
+
+  .title {
+    font-size: clamp(28px, 9vw, 64px);
+  }
+
+  .lead {
+    margin-top: 8px;
+    font-size: 17px;
+  }
+
+  .actions {
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  /* نوار اسلایدها درست زیر عکس، تا رگال پایین رویش نیفتد */
+  .tabs {
+    order: -1;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+
+  .tab {
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 359px) {
+  .tab {
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .tabs {
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    animation: none;
+  }
+
+  .pause {
+    display: none;
+  }
+
+  .visual,
+  .visual.on {
+    transition: none;
+  }
+
+  .text > *,
+  .visual.on > img,
+  .visual > img {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* دو دکمه کنار هم بمانند تا متن‌ها از نمای اول بیرون نروند */
+@media (max-width: 480px) {
+  .actions > a {
+    flex: 1;
+    padding-inline: 6px;
+    font-size: clamp(15px, 4.4vw, 18px);
+  }
+}

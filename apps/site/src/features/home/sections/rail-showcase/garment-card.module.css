@@ -1,0 +1,127 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 1.7fr) auto;
+  gap: 20px clamp(28px, 4vw, 72px);
+  align-items: center;
+  margin: 0 var(--page-gutter);
+  padding: 20px 28px;
+  border-radius: var(--radius-card);
+  background: var(--color-wall);
+}
+
+.name {
+  font-size: clamp(24px, 2.3vw, 36px);
+  line-height: 1.45;
+}
+
+.detail {
+  color: var(--color-muted);
+}
+
+.more {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 700;
+  text-underline-offset: 7px;
+}
+
+/* مدلی که رنگ دیگری ندارد کارت را کوتاه نکند */
+.facts {
+  min-height: 112px;
+}
+
+.card .specs {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 6px;
+}
+
+.toggle {
+  width: 100%;
+  min-width: 190px;
+}
+
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-muted);
+}
+
+/* فلش‌ها کم‌صدا می‌مانند تا دکمه‌ی اصلی یکی باشد */
+.stepper button {
+  width: 44px;
+  height: 44px;
+  box-shadow: none;
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepper button:hover {
+    color: var(--color-blue);
+  }
+}
+
+@media (max-width: 1100px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 32px;
+  }
+
+  .facts {
+    grid-row: 2;
+  }
+
+  .actions {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
+@media (max-width: 820px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 18px;
+  }
+
+  .card .specs {
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-evenly;
+    gap: 4px 16px;
+  }
+
+  .facts {
+    --hit: 38px;
+    grid-row: auto;
+    min-height: 130px;
+  }
+
+  .card .facts button {
+    height: 44px;
+  }
+
+  .specs > div {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: baseline;
+  }
+
+  .actions {
+    display: flex;
+    grid-area: auto;
+    gap: 6px;
+  }
+
+  .toggle {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding-inline: 10px;
+  }
+
+  .stepper span {
+    display: none;
+  }
+}

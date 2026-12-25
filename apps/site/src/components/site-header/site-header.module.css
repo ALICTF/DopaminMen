@@ -1,0 +1,295 @@
+/* کپسول مشکی که با دو گیره از میله‌ی رگال بالای صفحه آویزان است */
+.header {
+  --rod: 9px;
+  --drop: 13px;
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  height: var(--header-height);
+  padding: calc(var(--rod) + var(--drop)) var(--page-gutter) 0;
+  /* کنار کپسول، صفحه‌ی زیرین قابل کلیک می‌ماند */
+  pointer-events: none;
+  transition: transform 0.42s var(--ease-out);
+}
+
+/* میله */
+.header::before,
+.header::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--rod);
+  background: var(--rail-steel);
+  content: '';
+}
+
+.header::before {
+  box-shadow: 0 5px 10px -2px rgb(0 0 0 / 0.3);
+}
+
+/* رنگ آبی میله با اسکرول پر می‌شود و جای کاربر در صفحه را نشان می‌دهد */
+.header::after {
+  background: linear-gradient(#6d9ccb, #dbe8f5 28%, var(--color-blue) 62%, #12304f);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  .header::after {
+    animation: fill linear both;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+
+/* فقط فوکوس صفحه‌کلید نگهش می‌دارد، نه فوکوسی که بعد از بستن منو برمی‌گردد */
+.header[data-away]:not(:has(:focus-visible)) {
+  transform: translateY(-130%);
+}
+
+.capsule {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+  height: 66px;
+  padding-inline: 26px 10px;
+  border-radius: 22px;
+  background: linear-gradient(#24384f, #131f2f 55%);
+  color: var(--color-paper);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 18px 34px -10px rgb(10 20 30 / 0.5);
+  pointer-events: auto;
+  transform-origin: 50% -20px;
+  animation: hang 1.5s var(--ease-out) both;
+}
+
+/* با باز شدن سایت، کپسول آرام روی گیره‌ها جا می‌گیرد */
+@keyframes hang {
+  0% {
+    transform: translateY(-14px) rotate(-0.7deg);
+  }
+
+  45% {
+    transform: rotate(0.35deg);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* گیره‌ها */
+.capsule::before,
+.capsule::after {
+  position: absolute;
+  top: calc(-1 * (var(--drop) + var(--rod)) - 1px);
+  z-index: 1;
+  inset-inline-start: clamp(36px, 7vw, 110px);
+  width: 14px;
+  height: calc(var(--rod) + var(--drop) + 8px);
+  border-radius: 5px;
+  background: linear-gradient(to right, #5d646a, #fff 34%, #a7aeb4 62%, #3a4046);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.4);
+  content: '';
+}
+
+.capsule::after {
+  inset-inline: auto clamp(36px, 7vw, 110px);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+}
+
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: clamp(8px, 1.3vw, 20px);
+  border-radius: 14px;
+  color: var(--color-on-ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease-out;
+}
+
+.nav a[aria-current] {
+  background: rgb(255 255 255 / 0.16);
+  color: var(--color-paper);
+}
+
+/* نشانگر شیشه‌ای از پیوندی به پیوند دیگر سر می‌خورد */
+@supports (anchor-name: --a) {
+  .nav a[aria-current] {
+    background: none;
+  }
+
+  .nav:not(:has(a:hover)) a[aria-current],
+  .nav a:hover {
+    anchor-name: --header-link;
+  }
+
+  .nav::before {
+    position: absolute;
+    position-anchor: --header-link;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.16);
+    opacity: 0;
+    content: '';
+    transition:
+      left 0.38s var(--ease-out),
+      right 0.38s var(--ease-out),
+      opacity 0.2s ease-out;
+  }
+
+  .nav:has(a:hover, a[aria-current])::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    color: var(--color-paper);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-self: end;
+}
+
+.join {
+  min-height: 46px;
+  padding-inline: 20px;
+  border-radius: 14px;
+}
+
+@media (max-width: 1180px) {
+  .actions {
+    gap: 6px;
+  }
+
+  .nav a {
+    padding-inline: 9px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .home > span {
+    font-size: 16px;
+  }
+
+  .nav a {
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+
+  /* کنار منو جا نیست؛ همین دکمه در هیرو و صفحه‌ی شرایط همکاری هم هست */
+  .join {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .header {
+    --rod: 7px;
+    --drop: 9px;
+    padding-inline: 10px;
+  }
+
+  /* منو راست، لوگو وسط، جست‌وجو و رگال چپ */
+  .capsule {
+    gap: 6px;
+    height: 56px;
+    padding-inline: 14px 6px;
+    border-radius: 18px;
+  }
+
+  .capsule::before,
+  .capsule::after {
+    width: 11px;
+    height: calc(var(--rod) + var(--drop) + 4px);
+  }
+
+  .home {
+    grid-area: 1 / 2;
+  }
+
+  .home > span {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .actions {
+    display: contents;
+  }
+
+  .actions > div {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  /* در گوشی، درخواست همکاری در منوست */
+  .join {
+    display: none;
+  }
+}
+
+@media (max-width: 379px) {
+  .home > span {
+    gap: 6px;
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 500px) {
+  .header {
+    --rod: 6px;
+    --drop: 6px;
+  }
+
+  .capsule {
+    height: 52px;
+  }
+
+  .capsule::before,
+  .capsule::after {
+    height: calc(var(--rod) + var(--drop) + 3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .nav::before {
+    transition: none;
+  }
+
+  .capsule {
+    animation: none;
+  }
+}

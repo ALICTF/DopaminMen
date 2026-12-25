@@ -1,0 +1,14 @@
+.section {
+  display: grid;
+  gap: 40px;
+  padding: clamp(48px, 6vw, 96px) var(--page-gutter) var(--section-space);
+}
+
+.section h2 {
+  font-size: clamp(24px, 2.4vw, 38px);
+}
+
+.section p {
+  max-width: 64ch;
+  font-size: 18px;
+}

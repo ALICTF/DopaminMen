@@ -1,0 +1,183 @@
+.section {
+  padding: var(--section-space) var(--page-gutter) clamp(64px, 7vw, 110px);
+  overflow: clip;
+}
+
+.title {
+  max-width: 14em;
+  font-size: var(--text-section);
+  line-height: 1.42;
+}
+
+.figure {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 420px) minmax(0, 1fr);
+  gap: 0 32px;
+  margin-top: 28px;
+}
+
+.trouser {
+  position: relative;
+  grid-area: 1 / 2 / 4 / 3;
+  padding: 31px 0 28px;
+  isolation: isolate;
+}
+
+.trouser::before {
+  position: absolute;
+  z-index: -1;
+  inset: 96px 0 0;
+  border-radius: var(--radius-photo);
+  background: var(--backdrop);
+  content: '';
+}
+
+.bar {
+  top: 26px;
+  inset-inline: -100vw;
+}
+
+.peg {
+  top: 31px;
+  width: 12.5%;
+}
+
+.hung {
+  width: 78%;
+  margin: 0 auto;
+}
+
+.fit,
+.fabric,
+.color {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  padding-top: 14px;
+  border-top: 2px solid var(--color-ink);
+}
+
+/* نقطه‌ی سر خط راهنما روی لباس */
+.fit::after,
+.fabric::after,
+.color::after {
+  position: absolute;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  content: '';
+}
+
+.fit::after,
+.color::after {
+  inset-inline-end: -6px;
+}
+
+.fabric::after {
+  inset-inline-start: -6px;
+}
+
+.figure h3 {
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.5;
+}
+
+.figure p {
+  max-width: 34ch;
+}
+
+.fit {
+  grid-area: 1 / 1;
+  margin-top: clamp(130px, 13.4vw, 225px);
+  margin-inline-end: clamp(-150px, -9vw, -90px);
+  padding-inline-end: clamp(90px, 9vw, 150px);
+}
+
+.fabric {
+  grid-area: 2 / 3;
+  margin-inline-start: clamp(-150px, -9.5vw, -90px);
+  padding-inline-start: clamp(90px, 9.5vw, 150px);
+}
+
+.color {
+  grid-area: 3 / 1;
+  margin-bottom: 60px;
+  margin-inline-end: clamp(-130px, -8vw, -80px);
+  padding-inline-end: clamp(80px, 8vw, 130px);
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.choice a {
+  padding: 8px 0;
+  font-weight: 700;
+  text-underline-offset: 7px;
+}
+
+/* گوشی: شلوار بالا با رنگ‌هایش، بعد سه نکته */
+@media (max-width: 820px) {
+  .title {
+    margin-inline: auto;
+  }
+
+  .figure {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    justify-items: center;
+  }
+
+  .trouser {
+    grid-area: auto;
+    order: -2;
+    width: min(100%, 420px);
+  }
+
+  .hung {
+    width: min(56vw, 270px);
+  }
+
+  .peg {
+    width: 9%;
+  }
+
+  .fit,
+  .fabric,
+  .color {
+    grid-area: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .fit::after,
+  .fabric::after,
+  .color::after {
+    display: none;
+  }
+}
+
+/* قاب با رسیدن به دید باز می‌شود؛ فقط CSS، بدون جاوااسکریپت */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trouser::before {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0.86);
+  }
+}
